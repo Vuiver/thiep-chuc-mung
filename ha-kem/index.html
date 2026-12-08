@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
   <title>Chúc mừng sinh nhật Sếp Hà Kem</title>
-  <meta name="card-version" content="ha-kem-photos-v2">
+  <meta name="card-version" content="ha-kem-pc-fit-v3">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Kính chúc Sếp Hà Kem một tuổi mới thật nhiều sức khỏe, bình an và thành công với những dự án mang giá trị bền vững.">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -342,6 +342,20 @@ window.CARD_CONFIG = CARD_CONFIG;
     }
     @media(prefers-reduced-motion:reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    /* Giữ trọn ảnh dọc trên màn hình PC, không phóng ảnh để phủ ngang. */
+    @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+      .bg-photo-layer {
+        inset: auto;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: calc(100% - 80px);
+        height: calc(100% - 250px);
+        max-height: 680px;
+        background-size: contain;
+        background-position: center;
+        filter: saturate(1.04) contrast(1.04) drop-shadow(0 12px 35px rgba(0,10,9,.35));
+      }
     }
     /* Giữ khung nhìn điện thoại ổn định khi hiệu ứng chuyển động. */
     .orb { max-width: 70vw; max-height: 70vw; }
